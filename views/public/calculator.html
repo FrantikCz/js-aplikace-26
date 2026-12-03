@@ -32,22 +32,17 @@
 		.title-left { display: flex; align-items: center; gap: 10px; padding-left: 12px; }
 		.app-icon { width: 16px; height: 16px; display: grid; place-items: center; font-size: 14px; }
 		.window-controls { height: 100%; display: flex; }
-		.window-controls a, .window-controls button {
+		.window-controls button {
 			width: 46px; height: 100%; border: 0; background: transparent; color: #111;
 			text-decoration: none; display: grid; place-items: center;
 			font: 16px/1 "Segoe UI Symbol", sans-serif;
 		}
-		.window-controls a:hover, .window-controls button:hover { background: #e5e5e5; }
+		.window-controls button:hover { background: #e5e5e5; }
 		.window-controls .close:hover { background: #c42b1c; color: white; }
 		.heading-row { height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 10px; flex: 0 0 auto; }
 		.menu-button { width: 36px; height: 36px; border: 0; border-radius: 4px; background: transparent; font-size: 18px; cursor: pointer; }
-		.menu-button:hover, .history:hover { background: #e5e5e5; }
+		.menu-button:hover { background: #e5e5e5; }
 		.heading { font-size: 19px; font-weight: 600; }
-		.history { margin-left: auto; width: 36px; height: 36px; border: 0; border-radius: 4px; background: transparent; }
-		.memory-row { height: 34px; display: grid; grid-template-columns: repeat(6, 1fr); padding: 0 4px; flex: 0 0 auto; }
-		.memory-row button { border: 0; border-radius: 4px; background: transparent; font-size: 12px; color: #666; }
-		.memory-row button:not(:disabled):hover { background: #e5e5e5; color: #111; }
-		.memory-row button:disabled { color: #aaa; }
 		.display-area { height: 128px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; padding: 2px 14px 8px; flex: 0 0 auto; }
 		.expression { min-height: 23px; font-size: 13px; color: #777; text-align: right; word-break: break-all; }
 		.display-area { width: 100%; }
@@ -64,17 +59,6 @@
 		.keypad .equals { background: #1967b3; color: white; border-color: #1967b3; }
 		.keypad .equals:hover { background: #2879c7; }
 		.keypad .equals:active { background: #15558e; }
-		.panel { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; background: #f3f3f3; }
-		.panel[hidden] { display: none; }
-		.panel-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 14px; font-size: 14px; flex: 0 0 auto; }
-		.panel-head button { border: 0; border-radius: 4px; background: transparent; padding: 6px 10px; font-size: 13px; cursor: pointer; }
-		.panel-head button:hover { background: #e5e5e5; }
-		.panel-list { list-style: none; margin: 0; padding: 0 8px 8px; overflow-y: auto; flex: 1; }
-		.panel-list button { width: 100%; border: 0; border-radius: 4px; background: transparent; padding: 8px; text-align: right; cursor: pointer; }
-		.panel-list button:hover { background: #e5e5e5; }
-		.panel-list .p-expr { display: block; font-size: 12px; color: #777; }
-		.panel-list .p-value { display: block; font-size: 22px; font-weight: 600; }
-		.panel-empty { padding: 14px; font-size: 14px; color: #777; text-align: right; }
 		@media (max-height: 560px) {
 			.window { height: calc(100vh - 12px); min-height: 480px; }
 			.display-area { height: 100px; }
@@ -87,27 +71,21 @@
 		<div class="titlebar">
 			<div class="title-left"><span class="app-icon">▦</span><span>Kalkulačka</span></div>
 			<div class="window-controls">
-				<a href="/" aria-label="Zpět">—</a>
+				<button type="button" tabindex="-1" aria-label="Minimalizovat">—</button>
 				<button type="button" tabindex="-1" aria-label="Maximalizovat">□</button>
-				<a class="close" href="/" aria-label="Zavřít">×</a>
+				<button class="close" type="button" tabindex="-1" aria-label="Zavřít">×</button>
 			</div>
 		</div>
 		<div class="heading-row">
 			<button class="menu-button" type="button" aria-label="Nabídka">☰</button>
 			<span class="heading">Standardní</span>
-			<button class="history" id="history-button" type="button" aria-label="Historie">⟳</button>
 		</div>
 		<div class="display-area">
 			<div class="expression" id="expression"></div>
 			<div class="result" id="display" aria-live="polite">0</div>
 		</div>
-		<div class="memory-row" id="memory-row">
-			<button type="button" data-memory="mc" disabled>MC</button><button type="button" data-memory="mr" disabled>MR</button>
-			<button type="button" data-memory="mplus">M+</button><button type="button" data-memory="mminus">M-</button>
-			<button type="button" data-memory="ms">MS</button><button type="button" id="memory-list-button" disabled>M⌄</button>
-		</div>
 		<div class="pad">
-		<div class="keypad" id="keypad">
+			<div class="keypad" id="keypad">
 			<button class="utility" data-action="percent">%</button>
 			<button class="utility" data-action="clear-entry">CE</button>
 			<button class="utility" data-action="clear">C</button>
@@ -133,18 +111,11 @@
 			<button class="number" data-action="decimal">,</button>
 			<button class="equals" data-action="equals">=</button>
 		</div>
-		<section class="panel" id="panel" hidden>
-			<div class="panel-head"><strong id="panel-title">Historie</strong><button type="button" id="panel-clear">Vymazat</button></div>
-			<ul class="panel-list" id="panel-list"></ul>
-		</section>
 		</div>
 	</main>
 	<script>
 		const display = document.getElementById('display');
 		const expression = document.getElementById('expression');
-		const panel = document.getElementById('panel');
-		const panelTitle = document.getElementById('panel-title');
-		const panelList = document.getElementById('panel-list');
 		const symbols = { '+': '+', '-': '−', '*': '×', '/': '÷' };
 		const MAX_DIGITS = 16;
 
@@ -156,9 +127,6 @@
 		let error = null;           // text chyby, nebo null
 		let expr = '';              // text v horním řádku
 		let repeat = null;          // poslední operace pro opakované =
-		let memory = null;
-		let history = [];
-		let panelMode = null;       // 'history' | 'memory' | null
 
 		// uložené hodnoty: 16 platných číslic odstraní šum typu 0.1 + 0.2 = 0.30000000000000004,
 		// ale nepokazí 1 ÷ 3 × 3; zobrazuje se pak jen 15 číslic
@@ -188,12 +156,6 @@
 			else display.textContent = typing ? current.replace('.', ',') : formatNumber(Number(current));
 			expression.textContent = expr;
 			fitDisplay();
-			for (const id of ['mc', 'mr']) {
-				document.querySelector(`[data-memory="${id}"]`).disabled = memory === null;
-			}
-			document.getElementById('memory-list-button').disabled = memory === null;
-			if (memory === null && panelMode === 'memory') panelMode = null;
-			renderPanel();
 		}
 
 		function showError(message) {
@@ -283,11 +245,6 @@
 			update();
 		}
 
-		function addHistory(text, value) {
-			history.unshift({ expr: text, value });
-			if (history.length > 50) history.pop();
-		}
-
 		function equals() {
 			if (error) return;
 			let left, op, right;
@@ -305,7 +262,6 @@
 			if (result === null) { update(); return; }
 			repeat = { op, right };
 			expr = `${formatNumber(left)} ${symbols[op]} ${formatNumber(right)} =`;
-			addHistory(expr, result);
 			current = String(result);
 			previous = null; operator = null;
 			typing = false; awaitingOperand = false;
@@ -339,70 +295,6 @@
 			update();
 		}
 
-		function memoryAction(action) {
-			if (error && action !== 'mc') return;
-			const value = Number(current);
-			if (action === 'mc') memory = null;
-			else if (action === 'ms') memory = value;
-			else if (action === 'mplus') memory = round((memory ?? 0) + value);
-			else if (action === 'mminus') memory = round((memory ?? 0) - value);
-			else if (action === 'mr') {
-				if (memory === null) return;
-				current = String(memory);
-				awaitingOperand = false;
-			}
-			typing = false;
-			update();
-		}
-
-		function recall(value) {
-			if (error) clearAll();
-			current = String(value);
-			typing = false; awaitingOperand = false;
-			if (!operator) expr = '';
-			panelMode = null;
-			update();
-		}
-
-		function togglePanel(mode) {
-			panelMode = panelMode === mode ? null : mode;
-			renderPanel();
-		}
-
-		function renderPanel() {
-			panel.hidden = !panelMode;
-			if (!panelMode) return;
-			const isHistory = panelMode === 'history';
-			panelTitle.textContent = isHistory ? 'Historie' : 'Paměť';
-			const items = isHistory ? history : (memory === null ? [] : [{ expr: '', value: memory }]);
-			panelList.replaceChildren();
-			if (!items.length) {
-				const empty = document.createElement('li');
-				empty.className = 'panel-empty';
-				empty.textContent = isHistory ? 'Zatím nejsou žádné výpočty.' : 'V paměti nic není.';
-				panelList.append(empty);
-				return;
-			}
-			for (const item of items) {
-				const li = document.createElement('li');
-				const button = document.createElement('button');
-				button.type = 'button';
-				if (item.expr) {
-					const small = document.createElement('span');
-					small.className = 'p-expr';
-					small.textContent = item.expr;
-					button.append(small);
-				}
-				const big = document.createElement('span');
-				big.className = 'p-value';
-				big.textContent = formatNumber(item.value);
-				button.append(big);
-				button.addEventListener('click', () => recall(item.value));
-				li.append(button);
-				panelList.append(li);
-			}
-		}
-
 		document.getElementById('keypad').addEventListener('click', (event) => {
 			const button = event.target.closest('button');
 			if (!button) return;
@@ -418,26 +310,11 @@
 			else if (['percent', 'square', 'sqrt', 'reciprocal'].includes(action)) unary(action);
 		});
 
-		document.getElementById('memory-row').addEventListener('click', (event) => {
-			const button = event.target.closest('button');
-			if (!button || button.disabled) return;
-			if (button.dataset.memory) memoryAction(button.dataset.memory);
-			else togglePanel('memory');
-		});
-
-		document.getElementById('history-button').addEventListener('click', () => togglePanel('history'));
-
-		document.getElementById('panel-clear').addEventListener('click', () => {
-			if (panelMode === 'history') history = [];
-			else memory = null;
-			update();
-		});
-
 		document.addEventListener('keydown', (event) => {
 			if (event.ctrlKey || event.metaKey || event.altKey) return;
 			const key = event.key;
-			// Enter na odkazu nebo tlačítku mimo klávesnici kalkulačky nechat provést jeho vlastní akci
-			if (key === 'Enter' && event.target.closest('a, .memory-row button, .heading-row button, .panel button')) return;
+			// Enter na tlačítku mimo klávesnici kalkulačky nechat provést jeho vlastní akci
+			if (key === 'Enter' && event.target.closest('.heading-row button, .window-controls button')) return;
 			let handled = true;
 			if (/^\d$/.test(key)) inputNumber(key);
 			else if (key === '.' || key === ',') inputDecimal();
@@ -445,7 +322,7 @@
 			else if (key === 'Enter' || key === '=') equals();
 			else if (key === 'Backspace') backspace();
 			else if (key === 'Delete') clearEntry();
-			else if (key === 'Escape') { if (panelMode) { panelMode = null; renderPanel(); } else clearAll(); }
+			else if (key === 'Escape') clearAll();
 			else if (key === '%') unary('percent');
 			else handled = false;
 			// preventDefault: Enter by jinak ještě „kliknul“ na naposledy zmáčknuté tlačítko a výpočet by se zkazil
