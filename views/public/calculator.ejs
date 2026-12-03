@@ -50,7 +50,9 @@
 		.memory-row button:disabled { color: #aaa; }
 		.display-area { height: 128px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; padding: 2px 14px 8px; flex: 0 0 auto; }
 		.expression { min-height: 23px; font-size: 13px; color: #777; text-align: right; word-break: break-all; }
-		.result { max-width: 100%; font-size: 48px; line-height: 58px; font-weight: 600; text-align: right; overflow: hidden; text-overflow: ellipsis; }
+		.display-area { width: 100%; }
+		.result { max-width: 100%; font-size: 48px; line-height: 58px; font-weight: 600; text-align: right; overflow: hidden; white-space: nowrap; }
+		.pad { position: relative; flex: 1; min-height: 0; display: flex; }
 		.keypad { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(6, 1fr); gap: 3px; padding: 0 4px 4px; }
 		.keypad button { min-width: 0; border: 1px solid rgba(0, 0, 0, 0.04); border-radius: 4px; background: #efefef; font: 400 20px "Segoe UI", Arial, sans-serif; cursor: default; }
 		.keypad button:hover { background: #e1e1e1; }
@@ -62,6 +64,17 @@
 		.keypad .equals { background: #1967b3; color: white; border-color: #1967b3; }
 		.keypad .equals:hover { background: #2879c7; }
 		.keypad .equals:active { background: #15558e; }
+		.panel { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; background: #f3f3f3; }
+		.panel[hidden] { display: none; }
+		.panel-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 14px; font-size: 14px; flex: 0 0 auto; }
+		.panel-head button { border: 0; border-radius: 4px; background: transparent; padding: 6px 10px; font-size: 13px; cursor: pointer; }
+		.panel-head button:hover { background: #e5e5e5; }
+		.panel-list { list-style: none; margin: 0; padding: 0 8px 8px; overflow-y: auto; flex: 1; }
+		.panel-list button { width: 100%; border: 0; border-radius: 4px; background: transparent; padding: 8px; text-align: right; cursor: pointer; }
+		.panel-list button:hover { background: #e5e5e5; }
+		.panel-list .p-expr { display: block; font-size: 12px; color: #777; }
+		.panel-list .p-value { display: block; font-size: 22px; font-weight: 600; }
+		.panel-empty { padding: 14px; font-size: 14px; color: #777; text-align: right; }
 		@media (max-height: 560px) {
 			.window { height: calc(100vh - 12px); min-height: 480px; }
 			.display-area { height: 100px; }
@@ -82,17 +95,18 @@
 		<div class="heading-row">
 			<button class="menu-button" type="button" aria-label="Nabídka">☰</button>
 			<span class="heading">Standardní</span>
-			<button class="history" type="button" aria-label="Historie">⟳</button>
+			<button class="history" id="history-button" type="button" aria-label="Historie">⟳</button>
 		</div>
 		<div class="display-area">
 			<div class="expression" id="expression"></div>
-			<div class="result" id="display">0</div>
+			<div class="result" id="display" aria-live="polite">0</div>
 		</div>
-		<div class="memory-row">
-			<button type="button" disabled>MC</button><button type="button" disabled>MR</button>
-			<button type="button" disabled>M+</button><button type="button" disabled>M-</button>
-			<button type="button" disabled>MS</button><button type="button" disabled>M⌄</button>
+		<div class="memory-row" id="memory-row">
+			<button type="button" data-memory="mc" disabled>MC</button><button type="button" data-memory="mr" disabled>MR</button>
+			<button type="button" data-memory="mplus">M+</button><button type="button" data-memory="mminus">M-</button>
+			<button type="button" data-memory="ms">MS</button><button type="button" id="memory-list-button" disabled>M⌄</button>
 		</div>
+		<div class="pad">
 		<div class="keypad" id="keypad">
 			<button class="utility" data-action="percent">%</button>
 			<button class="utility" data-action="clear-entry">CE</button>
@@ -119,108 +133,274 @@
 			<button class="number" data-action="decimal">,</button>
 			<button class="equals" data-action="equals">=</button>
 		</div>
+		<section class="panel" id="panel" hidden>
+			<div class="panel-head"><strong id="panel-title">Historie</strong><button type="button" id="panel-clear">Vymazat</button></div>
+			<ul class="panel-list" id="panel-list"></ul>
+		</section>
+		</div>
 	</main>
 	<script>
 		const display = document.getElementById('display');
 		const expression = document.getElementById('expression');
-		let current = '0';
-		let previous = null;
-		let operator = null;
-		let resetNext = false;
-		let error = false;
+		const panel = document.getElementById('panel');
+		const panelTitle = document.getElementById('panel-title');
+		const panelList = document.getElementById('panel-list');
 		const symbols = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+		const MAX_DIGITS = 16;
+
+		let current = '0';          // právě zadávané / zobrazené číslo (s tečkou jako desetinným oddělovačem)
+		let previous = null;        // levý operand čekající operace
+		let operator = null;        // čekající operace
+		let typing = false;         // true = uživatel právě píše číslo
+		let awaitingOperand = false; // true = právě stisknut operátor, čeká se na pravý operand
+		let error = null;           // text chyby, nebo null
+		let expr = '';              // text v horním řádku
+		let repeat = null;          // poslední operace pro opakované =
+		let memory = null;
+		let history = [];
+		let panelMode = null;       // 'history' | 'memory' | null
+
+		// uložené hodnoty: 16 platných číslic odstraní šum typu 0.1 + 0.2 = 0.30000000000000004,
+		// ale nepokazí 1 ÷ 3 × 3; zobrazuje se pak jen 15 číslic
+		function round(value) {
+			return Number.parseFloat(value.toPrecision(16));
+		}
 
 		function formatNumber(value) {
-			if (!Number.isFinite(value)) return 'Nulou nelze dělit';
+			if (value === 0) return '0';
 			const rounded = Number.parseFloat(value.toPrecision(15));
-			return String(rounded).replace('.', ',');
+			const abs = Math.abs(rounded);
+			const text = abs >= 1e16 || abs < 1e-6 ? rounded.toExponential() : String(rounded);
+			return text.replace('.', ',');
+		}
+
+		function fitDisplay() {
+			display.style.fontSize = '';
+			let size = Number.parseFloat(getComputedStyle(display).fontSize);
+			while (display.scrollWidth > display.clientWidth && size > 18) {
+				size -= 2;
+				display.style.fontSize = size + 'px';
+			}
 		}
 
 		function update() {
-			display.textContent = error ? current : formatNumber(Number(current));
-			expression.textContent = previous !== null && operator
-				? `${formatNumber(previous)} ${symbols[operator]}`
-				: '';
+			if (error) display.textContent = error;
+			else display.textContent = typing ? current.replace('.', ',') : formatNumber(Number(current));
+			expression.textContent = expr;
+			fitDisplay();
+			for (const id of ['mc', 'mr']) {
+				document.querySelector(`[data-memory="${id}"]`).disabled = memory === null;
+			}
+			document.getElementById('memory-list-button').disabled = memory === null;
+			if (memory === null && panelMode === 'memory') panelMode = null;
+			renderPanel();
+		}
+
+		function showError(message) {
+			error = message;
+			current = '0'; previous = null; operator = null;
+			typing = false; awaitingOperand = false; expr = ''; repeat = null;
 		}
 
 		function clearAll() {
 			current = '0'; previous = null; operator = null;
-			resetNext = false; error = false; update();
+			typing = false; awaitingOperand = false; error = null; expr = ''; repeat = null;
+			update();
 		}
 
 		function clearEntry() {
-			current = '0'; error = false; update();
+			if (error) { clearAll(); return; }
+			current = '0'; typing = true; awaitingOperand = false;
+			update();
 		}
 
-		function inputNumber(value) {
+		function startEntry() {
 			if (error) clearAll();
-			if (resetNext) { current = '0'; resetNext = false; }
-			if (current === '0') current = value;
-			else if (current.replace('-', '').length < 16) current += value;
+			if (!typing) {
+				current = '0'; typing = true; awaitingOperand = false;
+				if (!operator) expr = '';
+			}
+		}
+
+		function inputNumber(digit) {
+			startEntry();
+			const digits = current.replace('-', '').replace('.', '').length;
+			if (current === '0') current = digit;
+			else if (digits < MAX_DIGITS) current += digit;
 			update();
 		}
 
 		function inputDecimal() {
-			if (error) clearAll();
-			if (resetNext) { current = '0'; resetNext = false; }
+			startEntry();
 			if (!current.includes('.')) current += '.';
 			update();
 		}
 
-		function calculate(nextOperator = null) {
-			if (error) return;
-			if (previous === null || operator === null) {
-				previous = Number(current);
-				operator = nextOperator;
-			} else {
-				const left = previous;
-				const right = Number(current);
-				let result;
-				switch (operator) {
-					case '+': result = left + right; break;
-					case '-': result = left - right; break;
-					case '*': result = left * right; break;
-					case '/': result = right === 0 ? NaN : left / right; break;
-				}
-				if (!Number.isFinite(result)) {
-					current = 'Nulou nelze dělit'; error = true;
-					previous = null; operator = null;
-				} else {
-					current = String(result);
-					previous = nextOperator === null ? null : result;
-					operator = nextOperator;
-				}
-				resetNext = true;
-			}
+		function backspace() {
+			if (error || !typing) return;
+			current = current.slice(0, -1);
+			if (current === '' || current === '-') current = '0';
 			update();
 		}
 
-		function chooseOperator(value) {
-			if (error) clearAll();
-			if (operator && !resetNext) calculate(value);
-			else {
-				previous = Number(current);
-				operator = value;
-				resetNext = true;
-				update();
+		function toggleSign() {
+			if (error || current === '0') return;
+			current = current.startsWith('-') ? current.slice(1) : '-' + current;
+			update();
+		}
+
+		function evaluate(left, op, right) {
+			if (op === '/' && right === 0) {
+				showError(left === 0 ? 'Neplatný vstup' : 'Nulou nelze dělit');
+				return null;
 			}
+			let value;
+			switch (op) {
+				case '+': value = left + right; break;
+				case '-': value = left - right; break;
+				case '*': value = left * right; break;
+				case '/': value = left / right; break;
+			}
+			if (!Number.isFinite(value)) { showError('Přetečení'); return null; }
+			return round(value);
+		}
+
+		function chooseOperator(op) {
+			if (error) clearAll();
+			if (operator && !awaitingOperand) {
+				const result = evaluate(previous, operator, Number(current));
+				if (result === null) { update(); return; }
+				previous = result;
+				current = String(result);
+			} else {
+				previous = Number(current);
+			}
+			operator = op;
+			awaitingOperand = true;
+			typing = false;
+			repeat = null;
+			expr = `${formatNumber(previous)} ${symbols[op]}`;
+			update();
+		}
+
+		function addHistory(text, value) {
+			history.unshift({ expr: text, value });
+			if (history.length > 50) history.pop();
+		}
+
+		function equals() {
+			if (error) return;
+			let left, op, right;
+			if (operator) {
+				left = previous; op = operator; right = Number(current);
+			} else if (repeat) {
+				left = Number(current); op = repeat.op; right = repeat.right;
+			} else {
+				expr = `${formatNumber(Number(current))} =`;
+				typing = false;
+				update();
+				return;
+			}
+			const result = evaluate(left, op, right);
+			if (result === null) { update(); return; }
+			repeat = { op, right };
+			expr = `${formatNumber(left)} ${symbols[op]} ${formatNumber(right)} =`;
+			addHistory(expr, result);
+			current = String(result);
+			previous = null; operator = null;
+			typing = false; awaitingOperand = false;
+			update();
 		}
 
 		function unary(action) {
 			if (error) return;
 			const value = Number(current);
-			let result;
+			const base = operator ? `${formatNumber(previous)} ${symbols[operator]} ` : '';
+			let result, label;
 			switch (action) {
-				case 'square': result = value * value; break;
-				case 'sqrt': result = value < 0 ? NaN : Math.sqrt(value); break;
-				case 'reciprocal': result = value === 0 ? NaN : 1 / value; break;
-				case 'percent': result = value / 100; break;
+				case 'square':
+					result = value * value; label = `sqr(${formatNumber(value)})`; break;
+				case 'sqrt':
+					if (value < 0) { showError('Neplatný vstup'); update(); return; }
+					result = Math.sqrt(value); label = `√(${formatNumber(value)})`; break;
+				case 'reciprocal':
+					if (value === 0) { showError('Nulou nelze dělit'); update(); return; }
+					result = 1 / value; label = `1/(${formatNumber(value)})`; break;
+				case 'percent':
+					// jako ve Windows: u + a − je to procento z levého operandu, jinak setina
+					result = operator === '+' || operator === '-' ? previous * value / 100 : value / 100;
+					label = null; break;
 			}
-			if (!Number.isFinite(result)) {
-				current = 'Neplatný vstup'; error = true;
-			} else current = String(result);
-			resetNext = true;
+			if (!Number.isFinite(result)) { showError('Přetečení'); update(); return; }
+			result = round(result);
+			expr = base + (label ?? formatNumber(result));
+			current = String(result);
+			typing = false; awaitingOperand = false;
 			update();
+		}
+
+		function memoryAction(action) {
+			if (error && action !== 'mc') return;
+			const value = Number(current);
+			if (action === 'mc') memory = null;
+			else if (action === 'ms') memory = value;
+			else if (action === 'mplus') memory = round((memory ?? 0) + value);
+			else if (action === 'mminus') memory = round((memory ?? 0) - value);
+			else if (action === 'mr') {
+				if (memory === null) return;
+				current = String(memory);
+				awaitingOperand = false;
+			}
+			typing = false;
+			update();
+		}
+
+		function recall(value) {
+			if (error) clearAll();
+			current = String(value);
+			typing = false; awaitingOperand = false;
+			if (!operator) expr = '';
+			panelMode = null;
+			update();
+		}
+
+		function togglePanel(mode) {
+			panelMode = panelMode === mode ? null : mode;
+			renderPanel();
+		}
+
+		function renderPanel() {
+			panel.hidden = !panelMode;
+			if (!panelMode) return;
+			const isHistory = panelMode === 'history';
+			panelTitle.textContent = isHistory ? 'Historie' : 'Paměť';
+			const items = isHistory ? history : (memory === null ? [] : [{ expr: '', value: memory }]);
+			panelList.replaceChildren();
+			if (!items.length) {
+				const empty = document.createElement('li');
+				empty.className = 'panel-empty';
+				empty.textContent = isHistory ? 'Zatím nejsou žádné výpočty.' : 'V paměti nic není.';
+				panelList.append(empty);
+				return;
+			}
+			for (const item of items) {
+				const li = document.createElement('li');
+				const button = document.createElement('button');
+				button.type = 'button';
+				if (item.expr) {
+					const small = document.createElement('span');
+					small.className = 'p-expr';
+					small.textContent = item.expr;
+					button.append(small);
+				}
+				const big = document.createElement('span');
+				big.className = 'p-value';
+				big.textContent = formatNumber(item.value);
+				button.append(big);
+				button.addEventListener('click', () => recall(item.value));
+				li.append(button);
+				panelList.append(li);
+			}
 		}
 
 		document.getElementById('keypad').addEventListener('click', (event) => {
@@ -228,33 +408,50 @@
 			if (!button) return;
 			const action = button.dataset.action;
 			if (action === 'number') inputNumber(button.dataset.value);
-			if (action === 'decimal') inputDecimal();
-			if (action === 'operator') chooseOperator(button.dataset.value);
-			if (action === 'equals') calculate();
-			if (action === 'clear') clearAll();
-			if (action === 'clear-entry') clearEntry();
-			if (action === 'backspace') {
-				if (!error && !resetNext) current = current.length <= 1 ? '0' : current.slice(0, -1);
-				update();
-			}
-			if (action === 'sign') {
-				if (!error) current = String(Number(current) * -1);
-				update();
-			}
-			if (['percent', 'square', 'sqrt', 'reciprocal'].includes(action)) unary(action);
+			else if (action === 'decimal') inputDecimal();
+			else if (action === 'operator') chooseOperator(button.dataset.value);
+			else if (action === 'equals') equals();
+			else if (action === 'clear') clearAll();
+			else if (action === 'clear-entry') clearEntry();
+			else if (action === 'backspace') backspace();
+			else if (action === 'sign') toggleSign();
+			else if (['percent', 'square', 'sqrt', 'reciprocal'].includes(action)) unary(action);
+		});
+
+		document.getElementById('memory-row').addEventListener('click', (event) => {
+			const button = event.target.closest('button');
+			if (!button || button.disabled) return;
+			if (button.dataset.memory) memoryAction(button.dataset.memory);
+			else togglePanel('memory');
+		});
+
+		document.getElementById('history-button').addEventListener('click', () => togglePanel('history'));
+
+		document.getElementById('panel-clear').addEventListener('click', () => {
+			if (panelMode === 'history') history = [];
+			else memory = null;
+			update();
 		});
 
 		document.addEventListener('keydown', (event) => {
-			if (/^\d$/.test(event.key)) inputNumber(event.key);
-			else if (event.key === '.' || event.key === ',') inputDecimal();
-			else if (['+', '-', '*', '/'].includes(event.key)) chooseOperator(event.key);
-			else if (event.key === 'Enter' || event.key === '=') calculate();
-			else if (event.key === 'Backspace') {
-				if (!error && !resetNext) current = current.length <= 1 ? '0' : current.slice(0, -1);
-				update();
-			} else if (event.key === 'Escape') clearAll();
-			else if (event.key === '%') unary('percent');
+			if (event.ctrlKey || event.metaKey || event.altKey) return;
+			const key = event.key;
+			// Enter na odkazu nebo tlačítku mimo klávesnici kalkulačky nechat provést jeho vlastní akci
+			if (key === 'Enter' && event.target.closest('a, .memory-row button, .heading-row button, .panel button')) return;
+			let handled = true;
+			if (/^\d$/.test(key)) inputNumber(key);
+			else if (key === '.' || key === ',') inputDecimal();
+			else if (key.length === 1 && '+-*/'.includes(key)) chooseOperator(key);
+			else if (key === 'Enter' || key === '=') equals();
+			else if (key === 'Backspace') backspace();
+			else if (key === 'Delete') clearEntry();
+			else if (key === 'Escape') { if (panelMode) { panelMode = null; renderPanel(); } else clearAll(); }
+			else if (key === '%') unary('percent');
+			else handled = false;
+			// preventDefault: Enter by jinak ještě „kliknul“ na naposledy zmáčknuté tlačítko a výpočet by se zkazil
+			if (handled) event.preventDefault();
 		});
+
 		update();
 	</script>
 </body>
