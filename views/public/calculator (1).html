@@ -44,7 +44,6 @@
 		.menu-button:hover { background: #e5e5e5; }
 		.heading { font-size: 19px; font-weight: 600; }
 		.display-area { height: 128px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; padding: 2px 14px 8px; flex: 0 0 auto; }
-		.expression { min-height: 23px; font-size: 13px; color: #777; text-align: right; word-break: break-all; }
 		.display-area { width: 100%; }
 		.result { max-width: 100%; font-size: 48px; line-height: 58px; font-weight: 600; text-align: right; overflow: hidden; white-space: nowrap; }
 		.pad { position: relative; flex: 1; min-height: 0; display: flex; }
@@ -81,7 +80,6 @@
 			<span class="heading">Standardní</span>
 		</div>
 		<div class="display-area">
-			<div class="expression" id="expression"></div>
 			<div class="result" id="display" aria-live="polite">0</div>
 		</div>
 		<div class="pad">
@@ -115,7 +113,6 @@
 	</main>
 	<script>
 		const display = document.getElementById('display');
-		const expression = document.getElementById('expression');
 		const symbols = { '+': '+', '-': '−', '*': '×', '/': '÷' };
 		const MAX_DIGITS = 16;
 
@@ -125,7 +122,6 @@
 		let typing = false;         // true = uživatel právě píše číslo
 		let awaitingOperand = false; // true = právě stisknut operátor, čeká se na pravý operand
 		let error = null;           // text chyby, nebo null
-		let expr = '';              // text v horním řádku
 		let repeat = null;          // poslední operace pro opakované =
 
 		// uložené hodnoty: 16 platných číslic odstraní šum typu 0.1 + 0.2 = 0.30000000000000004,
@@ -154,19 +150,18 @@
 		function update() {
 			if (error) display.textContent = error;
 			else display.textContent = typing ? current.replace('.', ',') : formatNumber(Number(current));
-			expression.textContent = expr;
 			fitDisplay();
 		}
 
 		function showError(message) {
 			error = message;
 			current = '0'; previous = null; operator = null;
-			typing = false; awaitingOperand = false; expr = ''; repeat = null;
+			typing = false; awaitingOperand = false; repeat = null;
 		}
 
 		function clearAll() {
 			current = '0'; previous = null; operator = null;
-			typing = false; awaitingOperand = false; error = null; expr = ''; repeat = null;
+			typing = false; awaitingOperand = false; error = null; repeat = null;
 			update();
 		}
 
@@ -180,7 +175,6 @@
 			if (error) clearAll();
 			if (!typing) {
 				current = '0'; typing = true; awaitingOperand = false;
-				if (!operator) expr = '';
 			}
 		}
 
@@ -241,7 +235,6 @@
 			awaitingOperand = true;
 			typing = false;
 			repeat = null;
-			expr = `${formatNumber(previous)} ${symbols[op]}`;
 			update();
 		}
 
@@ -253,7 +246,6 @@
 			} else if (repeat) {
 				left = Number(current); op = repeat.op; right = repeat.right;
 			} else {
-				expr = `${formatNumber(Number(current))} =`;
 				typing = false;
 				update();
 				return;
@@ -261,7 +253,6 @@
 			const result = evaluate(left, op, right);
 			if (result === null) { update(); return; }
 			repeat = { op, right };
-			expr = `${formatNumber(left)} ${symbols[op]} ${formatNumber(right)} =`;
 			current = String(result);
 			previous = null; operator = null;
 			typing = false; awaitingOperand = false;
@@ -271,25 +262,23 @@
 		function unary(action) {
 			if (error) return;
 			const value = Number(current);
-			const base = operator ? `${formatNumber(previous)} ${symbols[operator]} ` : '';
-			let result, label;
+			let result;
 			switch (action) {
 				case 'square':
-					result = value * value; label = `sqr(${formatNumber(value)})`; break;
+					result = value * value; break;
 				case 'sqrt':
 					if (value < 0) { showError('Neplatný vstup'); update(); return; }
-					result = Math.sqrt(value); label = `√(${formatNumber(value)})`; break;
+					result = Math.sqrt(value); break;
 				case 'reciprocal':
 					if (value === 0) { showError('Nulou nelze dělit'); update(); return; }
-					result = 1 / value; label = `1/(${formatNumber(value)})`; break;
+					result = 1 / value; break;
 				case 'percent':
 					// jako ve Windows: u + a − je to procento z levého operandu, jinak setina
 					result = operator === '+' || operator === '-' ? previous * value / 100 : value / 100;
-					label = null; break;
+					break;
 			}
 			if (!Number.isFinite(result)) { showError('Přetečení'); update(); return; }
 			result = round(result);
-			expr = base + (label ?? formatNumber(result));
 			current = String(result);
 			typing = false; awaitingOperand = false;
 			update();
