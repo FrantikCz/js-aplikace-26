@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Kalkulačka</title>
+	<style>
+		* { box-sizing: border-box; }
+		html, body { width: 100%; height: 100%; }
+		body {
+			margin: 0;
+			display: grid;
+			place-items: center;
+			background: radial-gradient(circle at 70% 15%, #eef3f8 0, #e7edf4 35%, #dce4ec 100%);
+			font-family: "Segoe UI", Arial, sans-serif;
+			color: #111;
+			user-select: none;
+		}
+		.window {
+			width: min(360px, calc(100vw - 24px));
+			height: min(590px, calc(100vh - 24px));
+			min-height: 520px;
+			display: flex;
+			flex-direction: column;
+			overflow: hidden;
+			background: rgba(243, 243, 243, 0.96);
+			border: 1px solid rgba(64, 75, 88, 0.45);
+			border-radius: 8px;
+			box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.12);
+		}
+		.titlebar { height: 44px; display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; font-size: 12px; }
+		.title-left { display: flex; align-items: center; gap: 10px; padding-left: 12px; }
+		.app-icon { width: 16px; height: 16px; display: grid; place-items: center; font-size: 14px; }
+		.window-controls { height: 100%; display: flex; }
+		.window-controls a, .window-controls button {
+			width: 46px; height: 100%; border: 0; background: transparent; color: #111;
+			text-decoration: none; display: grid; place-items: center;
+			font: 16px/1 "Segoe UI Symbol", sans-serif;
+		}
+		.window-controls a:hover, .window-controls button:hover { background: #e5e5e5; }
+		.window-controls .close:hover { background: #c42b1c; color: white; }
+		.heading-row { height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 10px; flex: 0 0 auto; }
+		.menu-button { width: 36px; height: 36px; border: 0; border-radius: 4px; background: transparent; font-size: 18px; cursor: pointer; }
+		.menu-button:hover, .history:hover { background: #e5e5e5; }
+		.heading { font-size: 19px; font-weight: 600; }
+		.history { margin-left: auto; width: 36px; height: 36px; border: 0; border-radius: 4px; background: transparent; }
+		.memory-row { height: 34px; display: grid; grid-template-columns: repeat(6, 1fr); padding: 0 4px; flex: 0 0 auto; }
+		.memory-row button { border: 0; border-radius: 4px; background: transparent; font-size: 12px; color: #666; }
+		.memory-row button:not(:disabled):hover { background: #e5e5e5; color: #111; }
+		.memory-row button:disabled { color: #aaa; }
+		.display-area { height: 128px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; padding: 2px 14px 8px; flex: 0 0 auto; }
+		.expression { min-height: 23px; font-size: 13px; color: #777; text-align: right; word-break: break-all; }
+		.result { max-width: 100%; font-size: 48px; line-height: 58px; font-weight: 600; text-align: right; overflow: hidden; text-overflow: ellipsis; }
+		.keypad { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(6, 1fr); gap: 3px; padding: 0 4px 4px; }
+		.keypad button { min-width: 0; border: 1px solid rgba(0, 0, 0, 0.04); border-radius: 4px; background: #efefef; font: 400 20px "Segoe UI", Arial, sans-serif; cursor: default; }
+		.keypad button:hover { background: #e1e1e1; }
+		.keypad button:active { background: #d4d4d4; }
+		.keypad .utility { background: #f7f7f7; font-size: 16px; }
+		.keypad .number { background: #fbfbfb; font-size: 22px; font-weight: 600; }
+		.keypad .number:hover { background: #ececec; }
+		.keypad .operator { font-size: 24px; }
+		.keypad .equals { background: #1967b3; color: white; border-color: #1967b3; }
+		.keypad .equals:hover { background: #2879c7; }
+		.keypad .equals:active { background: #15558e; }
+		@media (max-height: 560px) {
+			.window { height: calc(100vh - 12px); min-height: 480px; }
+			.display-area { height: 100px; }
+			.result { font-size: 40px; line-height: 48px; }
+		}
+	</style>
+</head>
+<body>
+	<main class="window" aria-label="Kalkulačka">
+		<div class="titlebar">
+			<div class="title-left"><span class="app-icon">▦</span><span>Kalkulačka</span></div>
+			<div class="window-controls">
+				<a href="/" aria-label="Zpět">—</a>
+				<button type="button" tabindex="-1" aria-label="Maximalizovat">□</button>
+				<a class="close" href="/" aria-label="Zavřít">×</a>
+			</div>
+		</div>
+		<div class="heading-row">
+			<button class="menu-button" type="button" aria-label="Nabídka">☰</button>
+			<span class="heading">Standardní</span>
+			<button class="history" type="button" aria-label="Historie">⟳</button>
+		</div>
+		<div class="display-area">
+			<div class="expression" id="expression"></div>
+			<div class="result" id="display">0</div>
+		</div>
+		<div class="memory-row">
+			<button type="button" disabled>MC</button><button type="button" disabled>MR</button>
+			<button type="button" disabled>M+</button><button type="button" disabled>M-</button>
+			<button type="button" disabled>MS</button><button type="button" disabled>M⌄</button>
+		</div>
+		<div class="keypad" id="keypad">
+			<button class="utility" data-action="percent">%</button>
+			<button class="utility" data-action="clear-entry">CE</button>
+			<button class="utility" data-action="clear">C</button>
+			<button class="utility" data-action="backspace">⌫</button>
+			<button class="utility" data-action="reciprocal">1/x</button>
+			<button class="utility" data-action="square">x²</button>
+			<button class="utility" data-action="sqrt">²√x</button>
+			<button class="operator" data-action="operator" data-value="/">÷</button>
+			<button class="number" data-action="number" data-value="7">7</button>
+			<button class="number" data-action="number" data-value="8">8</button>
+			<button class="number" data-action="number" data-value="9">9</button>
+			<button class="operator" data-action="operator" data-value="*">×</button>
+			<button class="number" data-action="number" data-value="4">4</button>
+			<button class="number" data-action="number" data-value="5">5</button>
+			<button class="number" data-action="number" data-value="6">6</button>
+			<button class="operator" data-action="operator" data-value="-">−</button>
+			<button class="number" data-action="number" data-value="1">1</button>
+			<button class="number" data-action="number" data-value="2">2</button>
+			<button class="number" data-action="number" data-value="3">3</button>
+			<button class="operator" data-action="operator" data-value="+">+</button>
+			<button class="utility" data-action="sign">±</button>
+			<button class="number" data-action="number" data-value="0">0</button>
+			<button class="number" data-action="decimal">,</button>
+			<button class="equals" data-action="equals">=</button>
+		</div>
+	</main>
+	<script>
+		const display = document.getElementById('display');
+		const expression = document.getElementById('expression');
+		let current = '0';
+		let previous = null;
+		let operator = null;
+		let resetNext = false;
+		let error = false;
+		const symbols = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+
+		function formatNumber(value) {
+			if (!Number.isFinite(value)) return 'Nulou nelze dělit';
+			const rounded = Number.parseFloat(value.toPrecision(15));
+			return String(rounded).replace('.', ',');
+		}
+
+		function update() {
+			display.textContent = error ? current : formatNumber(Number(current));
+			expression.textContent = previous !== null && operator
+				? `${formatNumber(previous)} ${symbols[operator]}`
+				: '';
+		}
+
+		function clearAll() {
+			current = '0'; previous = null; operator = null;
+			resetNext = false; error = false; update();
+		}
+
+		function clearEntry() {
+			current = '0'; error = false; update();
+		}
+
+		function inputNumber(value) {
+			if (error) clearAll();
+			if (resetNext) { current = '0'; resetNext = false; }
+			if (current === '0') current = value;
+			else if (current.replace('-', '').length < 16) current += value;
+			update();
+		}
+
+		function inputDecimal() {
+			if (error) clearAll();
+			if (resetNext) { current = '0'; resetNext = false; }
+			if (!current.includes('.')) current += '.';
+			update();
+		}
+
+		function calculate(nextOperator = null) {
+			if (error) return;
+			if (previous === null || operator === null) {
+				previous = Number(current);
+				operator = nextOperator;
+			} else {
+				const left = previous;
+				const right = Number(current);
+				let result;
+				switch (operator) {
+					case '+': result = left + right; break;
+					case '-': result = left - right; break;
+					case '*': result = left * right; break;
+					case '/': result = right === 0 ? NaN : left / right; break;
+				}
+				if (!Number.isFinite(result)) {
+					current = 'Nulou nelze dělit'; error = true;
+					previous = null; operator = null;
+				} else {
+					current = String(result);
+					previous = nextOperator === null ? null : result;
+					operator = nextOperator;
+				}
+				resetNext = true;
+			}
+			update();
+		}
+
+		function chooseOperator(value) {
+			if (error) clearAll();
+			if (operator && !resetNext) calculate(value);
+			else {
+				previous = Number(current);
+				operator = value;
+				resetNext = true;
+				update();
+			}
+		}
+
+		function unary(action) {
+			if (error) return;
+			const value = Number(current);
+			let result;
+			switch (action) {
+				case 'square': result = value * value; break;
+				case 'sqrt': result = value < 0 ? NaN : Math.sqrt(value); break;
+				case 'reciprocal': result = value === 0 ? NaN : 1 / value; break;
+				case 'percent': result = value / 100; break;
+			}
+			if (!Number.isFinite(result)) {
+				current = 'Neplatný vstup'; error = true;
+			} else current = String(result);
+			resetNext = true;
+			update();
+		}
+
+		document.getElementById('keypad').addEventListener('click', (event) => {
+			const button = event.target.closest('button');
+			if (!button) return;
+			const action = button.dataset.action;
+			if (action === 'number') inputNumber(button.dataset.value);
+			if (action === 'decimal') inputDecimal();
+			if (action === 'operator') chooseOperator(button.dataset.value);
+			if (action === 'equals') calculate();
+			if (action === 'clear') clearAll();
+			if (action === 'clear-entry') clearEntry();
+			if (action === 'backspace') {
+				if (!error && !resetNext) current = current.length <= 1 ? '0' : current.slice(0, -1);
+				update();
+			}
+			if (action === 'sign') {
+				if (!error) current = String(Number(current) * -1);
+				update();
+			}
+			if (['percent', 'square', 'sqrt', 'reciprocal'].includes(action)) unary(action);
+		});
+
+		document.addEventListener('keydown', (event) => {
+			if (/^\d$/.test(event.key)) inputNumber(event.key);
+			else if (event.key === '.' || event.key === ',') inputDecimal();
+			else if (['+', '-', '*', '/'].includes(event.key)) chooseOperator(event.key);
+			else if (event.key === 'Enter' || event.key === '=') calculate();
+			else if (event.key === 'Backspace') {
+				if (!error && !resetNext) current = current.length <= 1 ? '0' : current.slice(0, -1);
+				update();
+			} else if (event.key === 'Escape') clearAll();
+			else if (event.key === '%') unary('percent');
+		});
+		update();
+	</script>
+</body>
+</html>

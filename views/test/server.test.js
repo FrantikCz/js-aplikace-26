@@ -63,6 +63,14 @@ for (const [name, baseUrl] of [['main', () => appUrls[0]], ['alternate', () => a
         assert.match(await response.text(), /O projektu \/ About/);
     });
 
+    test(`${name} server renders the calculator`, async () => {
+        const response = await fetch(`${baseUrl()}/calculator`);
+        assert.equal(response.status, 200);
+        const body = await response.text();
+        assert.match(body, /Kalkulačka/);
+        assert.match(body, /data-action="equals"/);
+    });
+
     test(`${name} server returns 404 for unknown pages`, async () => {
         const response = await fetch(`${baseUrl()}/does-not-exist`);
         assert.equal(response.status, 404);

@@ -3,16 +3,48 @@
   "WorkspaceRootPath": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\account.ejs||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\public\\account.ejs||{8B382828-6202-11D1-8870-0000F87579D2}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\posts\\index.ejs||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\public\\posts\\index.ejs||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\models\\User.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\models\\User.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\middleware\\auth.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\middleware\\auth.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\posts\\index.ejs||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\public\\posts\\index.ejs||{8B382828-6202-11D1-8870-0000F87579D2}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\controllers\\AuthController.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\controllers\\AuthController.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\routes\\authRoutes.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\routes\\authRoutes.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\routes\\commentRoutes.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\routes\\commentRoutes.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\auth\\register.ejs||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\public\\auth\\register.ejs||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\partials\\navigation.ejs||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\public\\partials\\navigation.ejs||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\account.ejs||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\public\\account.ejs||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\about.ejs||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\public\\about.ejs||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\auth\\login.ejs||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\public\\auth\\login.ejs||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\controllers\\CommentController.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
@@ -81,38 +113,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\db\\sequelize.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\db\\sequelize.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\models\\User.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\models\\User.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\controllers\\AuthController.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\controllers\\AuthController.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\routes\\authRoutes.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\routes\\authRoutes.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\routes\\commentRoutes.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\routes\\commentRoutes.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\partials\\navigation.ejs||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\public\\partials\\navigation.ejs||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\auth\\register.ejs||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\public\\auth\\register.ejs||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\auth\\login.ejs||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\public\\auth\\login.ejs||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\about.ejs||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:views\\public\\about.ejs||{8B382828-6202-11D1-8870-0000F87579D2}"
     }
   ],
   "DocumentGroupContainers": [
@@ -122,24 +122,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 8,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 6,
               "Title": "register.ejs",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\auth\\register.ejs",
               "RelativeDocumentMoniker": "views\\public\\auth\\register.ejs",
               "ToolTip": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\auth\\register.ejs",
               "RelativeToolTip": "views\\public\\auth\\register.ejs",
-              "ViewState": "AgIAABcAAAAAAAAAAABBwCMAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-11-19T09:30:51.293Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 7,
               "Title": "navigation.ejs",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\partials\\navigation.ejs",
               "RelativeDocumentMoniker": "views\\public\\partials\\navigation.ejs",
@@ -152,46 +152,46 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 5,
               "Title": "commentRoutes.js",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\routes\\commentRoutes.js",
               "RelativeDocumentMoniker": "views\\routes\\commentRoutes.js",
               "ToolTip": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\routes\\commentRoutes.js",
               "RelativeToolTip": "views\\routes\\commentRoutes.js",
-              "ViewState": "AgIAAAIAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-11-19T09:30:20.539Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 4,
               "Title": "authRoutes.js",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\routes\\authRoutes.js",
               "RelativeDocumentMoniker": "views\\routes\\authRoutes.js",
               "ToolTip": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\routes\\authRoutes.js",
               "RelativeToolTip": "views\\routes\\authRoutes.js",
-              "ViewState": "AgIAAAkAAAAAAAAAAIBJwA8AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-11-19T09:29:54.579Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 3,
               "Title": "AuthController.js",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\controllers\\AuthController.js",
               "RelativeDocumentMoniker": "views\\controllers\\AuthController.js",
               "ToolTip": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\controllers\\AuthController.js",
               "RelativeToolTip": "views\\controllers\\AuthController.js",
-              "ViewState": "AgIAAAAAAAAAAAAAAABBwJoAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-11-19T09:29:48.169Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "auth.js",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\middleware\\auth.js",
               "RelativeDocumentMoniker": "views\\middleware\\auth.js",
@@ -204,7 +204,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 1,
               "Title": "User.js",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\models\\User.js",
               "RelativeDocumentMoniker": "views\\models\\User.js",
@@ -217,59 +217,59 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "index.ejs",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\posts\\index.ejs",
               "RelativeDocumentMoniker": "views\\public\\posts\\index.ejs",
               "ToolTip": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\posts\\index.ejs",
               "RelativeToolTip": "views\\public\\posts\\index.ejs",
-              "ViewState": "AgIAAIgAAAAAAAAAAAApwA8AAAA5AAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-10-22T08:41:46.182Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 8,
               "Title": "account.ejs",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\account.ejs",
               "RelativeDocumentMoniker": "views\\public\\account.ejs",
               "ToolTip": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\account.ejs",
               "RelativeToolTip": "views\\public\\account.ejs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAApwCMAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-11-19T09:31:07.766Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 10,
               "Title": "login.ejs",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\auth\\login.ejs",
               "RelativeDocumentMoniker": "views\\public\\auth\\login.ejs",
               "ToolTip": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\auth\\login.ejs",
               "RelativeToolTip": "views\\public\\auth\\login.ejs",
-              "ViewState": "AgIAABgAAAAAAAAAAABBwCEAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-11-19T09:30:58.965Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 9,
               "Title": "about.ejs",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\about.ejs",
               "RelativeDocumentMoniker": "views\\public\\about.ejs",
               "ToolTip": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\about.ejs",
               "RelativeToolTip": "views\\public\\about.ejs",
-              "ViewState": "AgIAAA4AAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-11-19T09:31:30.128Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 15,
               "Title": "show.ejs",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\posts\\show.ejs",
               "RelativeDocumentMoniker": "views\\public\\posts\\show.ejs",
@@ -277,12 +277,11 @@
               "RelativeToolTip": "views\\public\\posts\\show.ejs",
               "ViewState": "AgIAAHUAAAAAAAAAAABBwNEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-10-22T08:41:57.542Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-22T08:41:57.542Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 16,
               "Title": "form.ejs",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\posts\\form.ejs",
               "RelativeDocumentMoniker": "views\\public\\posts\\form.ejs",
@@ -290,12 +289,11 @@
               "RelativeToolTip": "views\\public\\posts\\form.ejs",
               "ViewState": "AgIAAIQAAAAAAAAAAABBwK4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-10-22T08:42:11.284Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-22T08:42:11.284Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 14,
               "Title": "postRoutes.js",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\routes\\postRoutes.js",
               "RelativeDocumentMoniker": "views\\routes\\postRoutes.js",
@@ -303,12 +301,11 @@
               "RelativeToolTip": "views\\routes\\postRoutes.js",
               "ViewState": "AgIAAAIAAAAAAAAAAIBJwB4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-10-22T08:41:28.162Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-22T08:41:28.162Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 13,
               "Title": "PostController.js",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\controllers\\PostController.js",
               "RelativeDocumentMoniker": "views\\controllers\\PostController.js",
@@ -316,12 +313,11 @@
               "RelativeToolTip": "views\\controllers\\PostController.js",
               "ViewState": "AgIAABgAAAAAAAAAAIBJwI0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-10-22T08:41:21.311Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-22T08:41:21.311Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 12,
               "Title": "Post.js",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\models\\Post.js",
               "RelativeDocumentMoniker": "views\\models\\Post.js",
@@ -329,12 +325,11 @@
               "RelativeToolTip": "views\\models\\Post.js",
               "ViewState": "AgIAACIAAAAAAAAAAABRwDQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-10-22T08:41:09.277Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-22T08:41:09.277Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 27,
               "Title": "sequelize.js",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\db\\sequelize.js",
               "RelativeDocumentMoniker": "views\\db\\sequelize.js",
@@ -342,12 +337,11 @@
               "RelativeToolTip": "views\\db\\sequelize.js",
               "ViewState": "AgIAAAAAAAAAAAAAAIBJwEEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-10-22T08:41:02.943Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-22T08:41:02.943Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 26,
               "Title": "config.js",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\db\\config.js",
               "RelativeDocumentMoniker": "views\\db\\config.js",
@@ -359,7 +353,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 17,
               "Title": "Comment.js",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\models\\Comment.js",
               "RelativeDocumentMoniker": "views\\models\\Comment.js",
@@ -367,12 +361,11 @@
               "RelativeToolTip": "views\\models\\Comment.js",
               "ViewState": "AgIAABsAAAAAAAAAAABRwDYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-10-22T08:57:57.033Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-22T08:57:57.033Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 11,
               "Title": "CommentController.js",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\controllers\\CommentController.js",
               "RelativeDocumentMoniker": "views\\controllers\\CommentController.js",
@@ -380,12 +373,11 @@
               "RelativeToolTip": "views\\controllers\\CommentController.js",
               "ViewState": "AgIAAAYAAAAAAAAAAIBJwDsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-10-22T08:58:14.416Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-22T08:58:14.416Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 19,
               "Title": "defaultRoutes.js",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\app\\defaultRoutes.js",
               "RelativeDocumentMoniker": "views\\public\\app\\defaultRoutes.js",
@@ -397,7 +389,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 18,
               "Title": "server.js",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\server.js",
               "RelativeDocumentMoniker": "views\\public\\server.js",
@@ -409,7 +401,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 20,
               "Title": "index.js",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\app\\index.js",
               "RelativeDocumentMoniker": "views\\public\\app\\index.js",
@@ -421,7 +413,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 21,
               "Title": "server.test.js",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\test\\server.test.js",
               "RelativeDocumentMoniker": "views\\test\\server.test.js",
@@ -429,12 +421,11 @@
               "RelativeToolTip": "views\\test\\server.test.js",
               "ViewState": "AgIAABQAAAAAAAAAAIBJwOIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-10-22T08:15:58.971Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-22T08:15:58.971Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 25,
               "Title": "server.js",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\server.js",
               "RelativeDocumentMoniker": "views\\server.js",
@@ -442,12 +433,11 @@
               "RelativeToolTip": "views\\server.js",
               "ViewState": "AgIAAAcAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-10-22T08:10:02.603Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-22T08:10:02.603Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 24,
               "Title": "package.json",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\package.json",
               "RelativeDocumentMoniker": "views\\package.json",
@@ -455,12 +445,11 @@
               "RelativeToolTip": "views\\package.json",
               "ViewState": "AgIAABAAAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-10-22T08:08:43.64Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-22T08:08:43.64Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 23,
               "Title": "package.json",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\package.json",
               "RelativeDocumentMoniker": "package.json",
@@ -468,12 +457,11 @@
               "RelativeToolTip": "package.json",
               "ViewState": "AgIAAA0AAAAAAAAAAABBwAoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-10-22T08:08:43.32Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-22T08:08:43.32Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 22,
               "Title": "index.ejs",
               "DocumentMoniker": "C:\\Users\\nemecekf24\\Desktop\\jsweb26\\views\\public\\index.ejs",
               "RelativeDocumentMoniker": "views\\public\\index.ejs",
@@ -481,8 +469,7 @@
               "RelativeToolTip": "views\\public\\index.ejs",
               "ViewState": "AgIAAIEAAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-10-22T08:03:36.653Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-22T08:03:36.653Z"
             }
           ]
         }

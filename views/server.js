@@ -44,6 +44,10 @@ app.get('/about', (req, res) => {
     res.render('about', { title: 'O nás / About' });
 });
 
+app.get('/calculator', (req, res) => {
+    res.render('calculator', { title: 'Kalkulačka' });
+});
+
 app.use('/', authRoutes);
 
 // POST routes
